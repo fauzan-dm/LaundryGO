@@ -12,6 +12,8 @@
 $base_url    = $base_url ?? '..';
 $active_menu = $active_menu ?? 'dashboard';
 $page_title  = $page_title ?? 'Dashboard';
+$nama_admin  = $_SESSION['nama_lengkap'] ?? 'Admin Kasir';
+$inisial_admin = strtoupper(substr($nama_admin, 0, 1));
 ?>
         <!-- Sidebar Navigasi Admin -->
         <aside class="sidebar" id="sidebar">
@@ -27,21 +29,21 @@ $page_title  = $page_title ?? 'Dashboard';
                 <p class="nav-label">Menu Utama</p>
                 <ul class="nav-list">
                     <li>
-                        <a href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8'); ?>/pages/dashboard.php"
+                        <a href="dashboard.php"
                            class="nav-link <?= $active_menu === 'dashboard' ? 'is-active' : ''; ?>">
                             <span class="nav-dot" aria-hidden="true"></span>
                             <span>Dashboard</span>
                         </a>
                     </li>
                     <li>
-                        <a href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8'); ?>/pages/tambah_pesanan.php"
+                        <a href="tambah_pesanan.php"
                            class="nav-link <?= $active_menu === 'tambah_pesanan' ? 'is-active' : ''; ?>">
                             <span class="nav-dot" aria-hidden="true"></span>
                             <span>Tambah Pesanan</span>
                         </a>
                     </li>
                     <li>
-                        <a href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8'); ?>/pages/detail_pesanan.php"
+                        <a href="detail_pesanan.php"
                            class="nav-link <?= $active_menu === 'detail_pesanan' ? 'is-active' : ''; ?>">
                             <span class="nav-dot" aria-hidden="true"></span>
                             <span>Daftar &amp; Detail Pesanan</span>
@@ -51,7 +53,7 @@ $page_title  = $page_title ?? 'Dashboard';
             </nav>
 
             <div class="sidebar-footer">
-                <a href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8'); ?>/index.php" class="nav-link nav-logout">
+                <a href="../logout.php" class="nav-link nav-logout">
                     <span class="nav-dot" aria-hidden="true"></span>
                     <span>Keluar</span>
                 </a>
@@ -75,8 +77,8 @@ $page_title  = $page_title ?? 'Dashboard';
 
                 <div class="topbar-right">
                     <div class="admin-badge">
-                        <span class="admin-avatar" aria-hidden="true">A</span>
-                        <span class="admin-name">Admin Kasir</span>
+                        <span class="admin-avatar" aria-hidden="true"><?= htmlspecialchars($inisial_admin, ENT_QUOTES, 'UTF-8'); ?></span>
+                        <span class="admin-name"><?= htmlspecialchars($nama_admin, ENT_QUOTES, 'UTF-8'); ?></span>
                     </div>
                 </div>
             </header>
