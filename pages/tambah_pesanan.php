@@ -13,9 +13,9 @@
 // Memulai session untuk memeriksa status login admin
 session_start();
 
-// Validasi sesi login: jika belum login, arahkan kembali ke halaman login
+// Validasi sesi login: jika belum login, arahkan kembali ke halaman login admin
 if (!isset($_SESSION['id_admin'])) {
-    header('Location: ../index.php');
+    header('Location: ../login.php');
     exit;
 }
 

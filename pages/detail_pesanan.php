@@ -7,16 +7,16 @@
  *               - Mode B (dengan ?id=): Menampilkan nota lengkap, cetak nota,
  *                 dan form pembaruan status pesanan.
  * Pemilik     : Tim Backend (PHP) & Struktur HTML Dasar
- * Catatan     : Hanya dapat diakses oleh admin yang sudah login melalui index.php.
+ * Catatan     : Hanya dapat diakses oleh admin yang sudah login melalui login.php.
  * ============================================================================
  */
 
 // Memulai session untuk memeriksa status login admin
 session_start();
 
-// Validasi sesi login: jika belum login, kembalikan ke halaman login utama
+// Validasi sesi login: jika belum login, kembalikan ke halaman login admin
 if (!isset($_SESSION['id_admin'])) {
-    header('Location: ../index.php');
+    header('Location: ../login.php');
     exit;
 }
 

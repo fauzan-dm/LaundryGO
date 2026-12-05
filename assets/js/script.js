@@ -1,7 +1,7 @@
 /* ============================================================================
  * File        : assets/js/script.js
  * Fungsi      : Skrip interaktif ringan untuk LaundryGo (toggle sidebar mobile
- *               dan kalkulasi tarif hybrid semi-otomatis di form pesanan).
+ *               dan kalkulasi pratinjau tarif di form admin maupun publik).
  * Pemilik     : Tim UI / Desain & Backend
  * Catatan     : Perhitungan di sisi browser hanya untuk pratinjau cepat;
  *               perhitungan akhir tetap diproses ulang secara aman di PHP.
@@ -30,18 +30,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // ------------------------------------------------------------------------
-    // 2. Kalkulasi Tarif Hybrid Semi-Otomatis di Form Tambah Pesanan
+    // 2. Kalkulasi Pratinjau Harga di Form Admin (#formTambahPesanan)
+    //    dan Form Pemesanan Mandiri Publik (#formPesanMandiri)
     // ------------------------------------------------------------------------
-    const formPesanan = document.getElementById('formTambahPesanan');
+    const formPesanan = document.getElementById('formTambahPesanan') || document.getElementById('formPesanMandiri');
     if (!formPesanan) {
         return;
     }
 
     const selectLayanan       = document.getElementById('id_layanan');
-    const inputHargaDasar     = document.getElementById('harga_dasar');
+    const inputHargaDasar     = document.getElementById('harga_dasar'); // Hanya ada di form admin
     const inputBerat          = document.getElementById('berat_jumlah');
     const selectAntarJemput   = document.getElementById('jenis_antar_jemput');
-    const inputDiskon         = document.getElementById('diskon');
+    const inputDiskon         = document.getElementById('diskon');      // Hanya ada di form admin
     const labelSatuanHarga    = document.getElementById('labelSatuanHarga');
     const labelSatuanBerat    = document.getElementById('labelSatuanBerat');
 
@@ -53,6 +54,15 @@ document.addEventListener('DOMContentLoaded', function () {
     // Mengubah angka menjadi format Rupiah yang mudah dibaca
     function formatRupiah(angka) {
         return 'Rp ' + Math.max(0, Math.round(angka)).toLocaleString('id-ID');
+    }
+
+    // Mengambil harga dasar aktif (dari input manual admin atau data-harga layanan)
+    function ambilHargaDasarAktif() {
+        if (inputHargaDasar) {
+            return parseFloat(inputHargaDasar.value) || 0;
+        }
+        const opsiTerpilih = selectLayanan.options[selectLayanan.selectedIndex];
+        return opsiTerpilih ? (parseFloat(opsiTerpilih.getAttribute('data-harga')) || 0) : 0;
     }
 
     // Memperbarui label satuan (Kg / Pcs) sesuai layanan yang dipilih
@@ -70,9 +80,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Menghitung ulang pratinjau subtotal, biaya antar-jemput, diskon, dan total
     function hitungPratinjauHarga() {
-        const hargaDasar = parseFloat(inputHargaDasar.value) || 0;
+        const hargaDasar = ambilHargaDasarAktif();
         const berat      = parseFloat(String(inputBerat.value).replace(',', '.')) || 0;
-        const diskon     = Math.max(0, parseFloat(inputDiskon.value) || 0);
+        const diskon     = inputDiskon ? Math.max(0, parseFloat(inputDiskon.value) || 0) : 0;
 
         const opsiAntar        = selectAntarJemput.options[selectAntarJemput.selectedIndex];
         const biayaAntarJemput = opsiAntar ? (parseFloat(opsiAntar.getAttribute('data-biaya')) || 0) : 0;
@@ -94,28 +104,28 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Saat jenis layanan diubah, isi harga_dasar otomatis (namun tetap bisa diedit manual)
+    // Saat jenis layanan diubah, isi harga_dasar otomatis (jika di form admin) & hitung ulang
     selectLayanan.addEventListener('change', function () {
-        const opsiTerpilih = selectLayanan.options[selectLayanan.selectedIndex];
-        const hargaStandar = opsiTerpilih ? opsiTerpilih.getAttribute('data-harga') : '';
-
-        if (hargaStandar !== null && hargaStandar !== '') {
-            inputHargaDasar.value = hargaStandar;
-        } else {
-            inputHargaDasar.value = '';
+        if (inputHargaDasar) {
+            const opsiTerpilih = selectLayanan.options[selectLayanan.selectedIndex];
+            const hargaStandar = opsiTerpilih ? opsiTerpilih.getAttribute('data-harga') : '';
+            inputHargaDasar.value = (hargaStandar !== null && hargaStandar !== '') ? hargaStandar : '';
         }
 
         perbaruiLabelSatuan();
         hitungPratinjauHarga();
     });
 
-    // Hitung ulang pratinjau setiap kali angka harga, berat, antar-jemput, atau diskon berubah
-    inputHargaDasar.addEventListener('input', hitungPratinjauHarga);
+    if (inputHargaDasar) {
+        inputHargaDasar.addEventListener('input', hitungPratinjauHarga);
+    }
     inputBerat.addEventListener('input', hitungPratinjauHarga);
     selectAntarJemput.addEventListener('change', hitungPratinjauHarga);
-    inputDiskon.addEventListener('input', hitungPratinjauHarga);
+    if (inputDiskon) {
+        inputDiskon.addEventListener('input', hitungPratinjauHarga);
+    }
 
-    // Jalankan saat halaman pertama kali dibuka (berguna jika form terisi ulang setelah validasi)
+    // Jalankan saat halaman pertama kali dibuka
     perbaruiLabelSatuan();
     hitungPratinjauHarga();
 });

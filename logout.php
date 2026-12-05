@@ -18,6 +18,6 @@ session_unset();
 // Menghapus sesi dari server secara permanen
 session_destroy();
 
-// Mengarahkan kembali ke halaman login utama
-header('Location: index.php');
+// Mengarahkan kembali ke halaman login admin
+header('Location: login.php');
 exit;
