@@ -40,3 +40,13 @@ $clean_base = rtrim($base_url, '/') . '/';
       </header>
 
       <main class="content-area">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= htmlspecialchars($page_title, ENT_QUOTES, 'UTF-8'); ?></title>
+
+    <!-- Stylesheet Utama LaundryGo -->
+    <link rel="stylesheet" href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8'); ?>/assets/css/style.css">
+</head>
+<body class="admin-body">
+    <!-- Pembungkus utama layout admin (Sidebar + Konten) -->
+    <div class="app-layout">
