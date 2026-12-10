@@ -42,6 +42,11 @@ $nama_admin  = $_SESSION['nama_lengkap'] ?? 'Admin Toko';
             </a>
           </li>
           <li>
+            <a href="layanan.php" class="<?= $active_menu === 'layanan' ? 'active' : ''; ?>">
+              <span>Kelola Layanan</span>
+            </a>
+          </li>
+          <li>
             <a href="../logout.php">
               <span>Keluar</span>
             </a>

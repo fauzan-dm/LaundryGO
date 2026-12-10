@@ -83,6 +83,69 @@ if ($mode_detail) {
         }
     }
 
+    // Proses koreksi berat aktual & diskon saat form penyesuaian dikirim (Method POST)
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['aksi'] ?? '') === 'koreksi_biaya') {
+        $berat_input  = str_replace(',', '.', trim($_POST['berat_jumlah'] ?? ''));
+        $diskon_input = trim($_POST['diskon'] ?? '0');
+
+        $berat_baru  = is_numeric($berat_input) ? (float) $berat_input : 0.0;
+        $diskon_baru = is_numeric($diskon_input) ? max(0, (int) $diskon_input) : -1;
+
+        if ($berat_baru < 0.1) {
+            $pesan_error = 'Berat / jumlah aktual minimal harus 0.1.';
+        } elseif ($diskon_baru < 0) {
+            $pesan_error = 'Nominal diskon tidak boleh kurang dari 0.';
+        } else {
+            // Ambil harga_standar dari tabel layanan dan biaya_antar_jemput pesanan terkait
+            $sql_tarif = "SELECT
+                    p.harga_dasar,
+                    p.biaya_antar_jemput,
+                    l.harga_standar
+                FROM pesanan AS p
+                LEFT JOIN layanan AS l ON p.jenis_layanan = l.nama_layanan
+                WHERE p.id_pesanan = ?
+                LIMIT 1";
+
+            $stmt_tarif = mysqli_prepare($koneksi, $sql_tarif);
+            $data_tarif = null;
+
+            if ($stmt_tarif) {
+                mysqli_stmt_bind_param($stmt_tarif, 'i', $id_pesanan);
+                mysqli_stmt_execute($stmt_tarif);
+                $res_tarif  = mysqli_stmt_get_result($stmt_tarif);
+                $data_tarif = mysqli_fetch_assoc($res_tarif);
+                mysqli_stmt_close($stmt_tarif);
+            }
+
+            if (!$data_tarif) {
+                $pesan_error = 'Data pesanan tidak ditemukan untuk dihitung ulang.';
+            } else {
+                // Gunakan harga_standar dari tabel layanan (fallback ke harga_dasar pesanan jika layanan tidak ada)
+                $harga_satuan       = !empty($data_tarif['harga_standar']) ? (int) $data_tarif['harga_standar'] : (int) $data_tarif['harga_dasar'];
+                $biaya_antar_jemput = (int) $data_tarif['biaya_antar_jemput'];
+
+                // Hitung ulang total_harga secara otomatis (minimal Rp 0)
+                $total_baru = (int) round(max(0, ($berat_baru * $harga_satuan) + $biaya_antar_jemput - $diskon_baru));
+
+                // Query UPDATE berat_jumlah, diskon, dan total_harga menggunakan prepared statement
+                $sql_koreksi  = 'UPDATE pesanan SET berat_jumlah = ?, diskon = ?, total_harga = ? WHERE id_pesanan = ?';
+                $stmt_koreksi = mysqli_prepare($koneksi, $sql_koreksi);
+
+                if ($stmt_koreksi) {
+                    mysqli_stmt_bind_param($stmt_koreksi, 'diii', $berat_baru, $diskon_baru, $total_baru, $id_pesanan);
+                    if (mysqli_stmt_execute($stmt_koreksi)) {
+                        $pesan_sukses = 'Berat aktual dan total tagihan berhasil diperbarui (Rp ' . number_format($total_baru, 0, ',', '.') . ').';
+                    } else {
+                        $pesan_error = 'Gagal menyimpan penyesuaian berat dan diskon.';
+                    }
+                    mysqli_stmt_close($stmt_koreksi);
+                } else {
+                    $pesan_error = 'Terjadi gangguan sistem saat menyiapkan pembaruan biaya.';
+                }
+            }
+        }
+    }
+
     // Query SELECT dengan LEFT JOIN ke tabel `layanan` untuk mengambil detail lengkap nota
     $sql_detail = "SELECT
             p.*,
@@ -257,8 +320,9 @@ require_once '../includes/sidebar.php';
           }
       }
 
-      // Menghitung ulang subtotal layanan untuk rincian struk
-      $subtotal_layanan = (int) round((int) $detail_order['harga_dasar'] * (float) $detail_order['berat_jumlah']);
+      // Menghitung ulang subtotal layanan agar sinkron dengan harga layanan dan berat terbaru
+      $tarif_satuan     = !empty($detail_order['harga_standar']) ? (int) $detail_order['harga_standar'] : (int) $detail_order['harga_dasar'];
+      $subtotal_layanan = (int) round((float) $detail_order['berat_jumlah'] * $tarif_satuan);
       $opsi_antar_teks  = $label_antar_jemput[$detail_order['opsi_antar_jemput']] ?? $detail_order['opsi_antar_jemput'];
       $pembayaran_teks  = $label_pembayaran[$detail_order['metode_pembayaran']] ?? $detail_order['metode_pembayaran'];
       ?>
@@ -339,7 +403,7 @@ require_once '../includes/sidebar.php';
 
             <div class="nota-box">
               <span class="nota-label">Tarif Dasar</span>
-              <strong class="nota-value">Rp <?= number_format((int) $detail_order['harga_dasar'], 0, ',', '.'); ?> / <?= htmlspecialchars($detail_order['satuan'], ENT_QUOTES, 'UTF-8'); ?></strong>
+              <strong class="nota-value">Rp <?= number_format($tarif_satuan, 0, ',', '.'); ?> / <?= htmlspecialchars($detail_order['satuan'], ENT_QUOTES, 'UTF-8'); ?></strong>
             </div>
 
             <div class="nota-box">
@@ -369,30 +433,79 @@ require_once '../includes/sidebar.php';
           </div>
         </article>
 
-        <!-- Form Ubah Status Pesanan -->
-        <aside class="detail-card status-card no-print" id="formUpdateStatusSection">
-          <div class="detail-card-top">
-            <h3 class="detail-card-title">Perbarui Status Pesanan</h3>
-            <span class="detail-pill">Admin</span>
-          </div>
-
-          <form action="detail_pesanan.php?id=<?= (int) $detail_order['id_pesanan']; ?>" method="POST" class="status-form">
-            <div class="form-group">
-              <label for="status_pesanan" class="form-label">Status Cucian</label>
-              <select id="status_pesanan" name="status_pesanan" class="form-control" required>
-                <?php foreach ($daftar_status as $status_opsi) : ?>
-                  <option value="<?= htmlspecialchars($status_opsi, ENT_QUOTES, 'UTF-8'); ?>" <?= $detail_order['status_pesanan'] === $status_opsi ? 'selected' : ''; ?>>
-                    <?= htmlspecialchars($status_opsi, ENT_QUOTES, 'UTF-8'); ?>
-                  </option>
-                <?php endforeach; ?>
-              </select>
+        <!-- Kolom Kanan: Panel Ubah Status & Panel Koreksi Berat/Diskon -->
+        <div class="order-form no-print">
+          <!-- Form Ubah Status Pesanan -->
+          <aside class="detail-card status-card" id="formUpdateStatusSection">
+            <div class="detail-card-top">
+              <h3 class="detail-card-title">Perbarui Status Pesanan</h3>
+              <span class="detail-pill">Admin</span>
             </div>
 
-            <button type="submit" class="detail-btn-primary detail-btn-full">
-              Simpan Status Pesanan
-            </button>
-          </form>
-        </aside>
+            <form action="detail_pesanan.php?id=<?= (int) $detail_order['id_pesanan']; ?>" method="POST" class="status-form">
+              <div class="form-group">
+                <label for="status_pesanan" class="form-label">Status Cucian</label>
+                <select id="status_pesanan" name="status_pesanan" class="form-control" required>
+                  <?php foreach ($daftar_status as $status_opsi) : ?>
+                    <option value="<?= htmlspecialchars($status_opsi, ENT_QUOTES, 'UTF-8'); ?>" <?= $detail_order['status_pesanan'] === $status_opsi ? 'selected' : ''; ?>>
+                      <?= htmlspecialchars($status_opsi, ENT_QUOTES, 'UTF-8'); ?>
+                    </option>
+                  <?php endforeach; ?>
+                </select>
+              </div>
+
+              <button type="submit" class="detail-btn-primary detail-btn-full">
+                Simpan Status Pesanan
+              </button>
+            </form>
+          </aside>
+
+          <!-- Form Koreksi Berat Aktual & Diskon -->
+          <aside class="detail-card status-card" id="formKoreksiBiayaSection">
+            <div class="detail-card-top">
+              <h3 class="detail-card-title">Koreksi Berat Aktual &amp; Diskon</h3>
+              <span class="detail-pill">Penyesuaian</span>
+            </div>
+
+            <form action="detail_pesanan.php?id=<?= (int) $detail_order['id_pesanan']; ?>" method="POST" class="status-form">
+              <input type="hidden" name="aksi" value="koreksi_biaya">
+
+              <div class="form-group">
+                <label for="berat_jumlah" class="form-label">
+                  Berat / Jumlah Aktual (<?= htmlspecialchars($detail_order['satuan'], ENT_QUOTES, 'UTF-8'); ?>)
+                </label>
+                <input
+                  type="number"
+                  id="berat_jumlah"
+                  name="berat_jumlah"
+                  class="form-control"
+                  step="0.1"
+                  min="0.1"
+                  value="<?= htmlspecialchars((string) ((float) $detail_order['berat_jumlah']), ENT_QUOTES, 'UTF-8'); ?>"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="diskon" class="form-label">Diskon (Rp)</label>
+                <input
+                  type="number"
+                  id="diskon"
+                  name="diskon"
+                  class="form-control"
+                  step="100"
+                  min="0"
+                  value="<?= (int) $detail_order['diskon']; ?>"
+                  required
+                >
+              </div>
+
+              <button type="submit" class="detail-btn-primary detail-btn-full">
+                Simpan Penyesuaian
+              </button>
+            </form>
+          </aside>
+        </div>
       </div>
     <?php endif; ?>
   <?php endif; ?>
