@@ -11,112 +11,6 @@
  * ============================================================================
  */
 
-<section class="detail-page">
-  <div class="detail-header-card">
-    <div>
-      <span class="detail-kicker">Manajemen Nota &amp; Status Cucian</span>
-      <h2 class="detail-title">Daftar &amp; Detail Pesanan</h2>
-      <p class="detail-subtitle">
-        Lihat seluruh pesanan masuk, buka nota lengkap, cetak struk, atau perbarui status cucian pelanggan.
-      </p>
-    </div>
-    <div class="detail-actions no-print">
-      <a href="detail_pesanan.php" class="detail-btn-secondary">Semua Pesanan</a>
-      <a href="tambah_pesanan.php" class="detail-btn-primary">+ Pesanan Baru</a>
-    </div>
-  </div>
-
-  <?php if (empty($_GET['id'])): ?>
-    <!-- MODE A: Daftar Seluruh Pesanan -->
-    <div class="detail-card">
-      <div class="detail-card-top">
-        <h3 class="detail-card-title">Daftar Seluruh Pesanan</h3>
-        <span class="detail-pill">Mode Daftar</span>
-      </div>
-
-      <div class="table-responsive">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>ID / Kode</th>
-              <th>Pelanggan</th>
-              <th>Layanan</th>
-              <th>Status</th>
-              <th>Total</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td colspan="6" class="table-empty">
-                Hubungkan loop data pesanan dari query database di sini untuk menampilkan daftar pesanan.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  <?php else: ?>
-    <!-- MODE B: Nota Lengkap, Cetak Nota & Form Pembaruan Status -->
-    <div class="detail-grid">
-      <article class="detail-card nota-card">
-        <div class="detail-card-top">
-          <div>
-            <span class="nota-tag">Nota LaundryGO</span>
-            <h3 class="detail-card-title">Rincian Pesanan #<?= htmlspecialchars((string)$_GET['id'], ENT_QUOTES, 'UTF-8'); ?></h3>
-          </div>
-          <button type="button" onclick="window.print()" class="detail-btn-print no-print">
-            Cetak Nota
-          </button>
-        </div>
-
-        <div class="nota-info-grid">
-          <div class="nota-box">
-            <span class="nota-label">Pelanggan</span>
-            <strong class="nota-value"><?= isset($pesanan['nama_pelanggan']) ? htmlspecialchars((string)$pesanan['nama_pelanggan'], ENT_QUOTES, 'UTF-8') : '-'; ?></strong>
-          </div>
-          <div class="nota-box">
-            <span class="nota-label">Layanan</span>
-            <strong class="nota-value"><?= isset($pesanan['jenis_layanan']) ? htmlspecialchars((string)$pesanan['jenis_layanan'], ENT_QUOTES, 'UTF-8') : '-'; ?></strong>
-          </div>
-          <div class="nota-box">
-            <span class="nota-label">Status Saat Ini</span>
-            <strong class="nota-value status-badge"><?= isset($pesanan['status']) ? htmlspecialchars((string)$pesanan['status'], ENT_QUOTES, 'UTF-8') : 'Diproses'; ?></strong>
-          </div>
-          <div class="nota-box">
-            <span class="nota-label">Total Tagihan</span>
-            <strong class="nota-value nota-total"><?= isset($pesanan['total_harga']) ? htmlspecialchars((string)$pesanan['total_harga'], ENT_QUOTES, 'UTF-8') : 'Rp 0'; ?></strong>
-          </div>
-        </div>
-      </article>
-
-      <aside class="detail-card status-card no-print">
-        <div class="detail-card-top">
-          <h3 class="detail-card-title">Perbarui Status Pesanan</h3>
-          <span class="detail-pill">Admin</span>
-        </div>
-
-        <!-- Pertahankan action, method, dan name input sesuai handler backend -->
-        <form action="" method="POST" class="status-form">
-          <div class="form-group">
-            <label for="status_pesanan" class="form-label">Status Cucian</label>
-            <select id="status_pesanan" name="status" class="form-control">
-              <option value="Antrian">Antrian</option>
-              <option value="Sedang Dicuci">Sedang Dicuci</option>
-              <option value="Setrika &amp; Lipat">Setrika &amp; Lipat</option>
-              <option value="Siap Diambil">Siap Diambil</option>
-              <option value="Selesai">Selesai</option>
-            </select>
-          </div>
-
-          <button type="submit" class="detail-btn-primary detail-btn-full">
-            Simpan Status Pesanan
-          </button>
-        </form>
-      </aside>
-    </div>
-  <?php endif; ?>
-</section>
 // Memulai session untuk memeriksa status login admin
 session_start();
 
@@ -151,14 +45,14 @@ $label_pembayaran = [
 ];
 
 // Mengecek apakah parameter ?id= dikirim di URL
-$id_pesanan    = isset($_GET['id']) ? (int) $_GET['id'] : 0;
-$mode_detail   = ($id_pesanan > 0);
-$page_title    = $mode_detail ? 'Detail & Nota Pesanan' : 'Daftar & Detail Pesanan';
+$id_pesanan   = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+$mode_detail  = ($id_pesanan > 0);
+$page_title   = $mode_detail ? 'Detail & Nota Pesanan' : 'Daftar & Detail Pesanan';
 
-$pesan_sukses  = '';
-$pesan_error   = '';
-$detail_order  = null;
-$daftar_order  = [];
+$pesan_sukses = '';
+$pesan_error  = '';
+$detail_order = null;
+$daftar_order = [];
 
 // ----------------------------------------------------------------------------
 // MODE B: Proses Update Status & Ambil Detail 1 Pesanan (dengan ?id=...)
@@ -238,238 +132,271 @@ require_once '../includes/header.php';
 require_once '../includes/sidebar.php';
 ?>
 
-<?php if (!$mode_detail) : ?>
-    <!-- ==================================================================== -->
-    <!-- MODE A: Tabel Daftar Seluruh Pesanan                                 -->
-    <!-- ==================================================================== -->
-    <section class="orders-list-section" id="ordersListSection" aria-labelledby="daftarPesananTitle">
-        <div class="section-header">
-            <h2 class="section-title" id="daftarPesananTitle">Daftar Seluruh Pesanan</h2>
-            <a href="tambah_pesanan.php" class="btn btn-primary">+ Tambah Pesanan</a>
+<section class="detail-page" id="orderDetailSection">
+  <div class="detail-header-card no-print">
+    <div>
+      <span class="detail-kicker">Manajemen Nota &amp; Status Cucian</span>
+      <h2 class="detail-title"><?= $mode_detail ? 'Detail &amp; Nota Pesanan' : 'Daftar &amp; Detail Pesanan'; ?></h2>
+      <p class="detail-subtitle">
+        Lihat seluruh pesanan masuk, buka nota lengkap, cetak struk, atau perbarui status cucian pelanggan.
+      </p>
+    </div>
+    <div class="detail-actions">
+      <a href="dashboard.php" class="detail-btn-secondary">Kembali ke Dashboard</a>
+      <?php if ($mode_detail) : ?>
+        <a href="detail_pesanan.php" class="detail-btn-secondary">Semua Pesanan</a>
+      <?php endif; ?>
+      <a href="tambah_pesanan.php" class="detail-btn-primary">+ Pesanan Baru</a>
+      <?php if ($mode_detail && $detail_order) : ?>
+        <button type="button" onclick="window.print()" class="detail-btn-print">Cetak Nota</button>
+      <?php endif; ?>
+    </div>
+  </div>
+
+  <?php if (!$mode_detail) : ?>
+    <!-- ================================================================== -->
+    <!-- MODE A: Tabel Daftar Seluruh Pesanan                               -->
+    <!-- ================================================================== -->
+    <div class="detail-card" id="ordersListSection">
+      <div class="detail-card-top">
+        <h3 class="detail-card-title">Daftar Seluruh Pesanan</h3>
+        <span class="detail-pill">Mode Daftar</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table" id="tabelDaftarPesanan">
+          <thead>
+            <tr>
+              <th>Kode Nota</th>
+              <th>Tanggal Masuk</th>
+              <th>Nama Pelanggan</th>
+              <th>Jenis Layanan</th>
+              <th>Berat/Jumlah</th>
+              <th>Total Harga</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php if (count($daftar_order) > 0) : ?>
+              <?php foreach ($daftar_order as $order) : ?>
+                <tr>
+                  <td><?= htmlspecialchars($order['kode_nota'], ENT_QUOTES, 'UTF-8'); ?></td>
+                  <td><?= htmlspecialchars(date('d-m-Y', strtotime($order['tanggal_masuk'])), ENT_QUOTES, 'UTF-8'); ?></td>
+                  <td><?= htmlspecialchars($order['nama_pelanggan'], ENT_QUOTES, 'UTF-8'); ?></td>
+                  <td><?= htmlspecialchars($order['nama_layanan'], ENT_QUOTES, 'UTF-8'); ?></td>
+                  <td><?= htmlspecialchars($order['berat_jumlah'] . ' ' . $order['satuan'], ENT_QUOTES, 'UTF-8'); ?></td>
+                  <td>Rp <?= number_format((int) $order['total_harga'], 0, ',', '.'); ?></td>
+                  <td>
+                    <span class="status-badge status-<?= strtolower(htmlspecialchars($order['status_pesanan'], ENT_QUOTES, 'UTF-8')); ?>">
+                      <?= htmlspecialchars($order['status_pesanan'], ENT_QUOTES, 'UTF-8'); ?>
+                    </span>
+                  </td>
+                  <td>
+                    <a href="detail_pesanan.php?id=<?= (int) $order['id_pesanan']; ?>" class="detail-btn-secondary">
+                      Lihat Detail &amp; Nota
+                    </a>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php else : ?>
+              <tr>
+                <td colspan="8" class="table-empty">Belum ada data pesanan</td>
+              </tr>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  <?php else : ?>
+    <!-- ================================================================== -->
+    <!-- MODE B: Tampilan Detail & Nota 1 Pesanan (?id=...)                 -->
+    <!-- ================================================================== -->
+    <?php if ($pesan_sukses !== '') : ?>
+      <div class="auth-note no-print" role="status">
+        <?= htmlspecialchars($pesan_sukses, ENT_QUOTES, 'UTF-8'); ?>
+      </div>
+    <?php endif; ?>
+
+    <?php if ($pesan_error !== '') : ?>
+      <div class="auth-note no-print" role="alert">
+        <?= htmlspecialchars($pesan_error, ENT_QUOTES, 'UTF-8'); ?>
+      </div>
+    <?php endif; ?>
+
+    <?php if (!$detail_order) : ?>
+      <div class="detail-card">
+        <p class="table-empty">Data pesanan tidak ditemukan.</p>
+        <div class="detail-actions">
+          <a href="detail_pesanan.php" class="detail-btn-secondary">Lihat Daftar Pesanan</a>
         </div>
+      </div>
+    <?php else : ?>
+      <?php
+      // Memisahkan isi kolom `alamat_jadwal` menjadi alamat dan jadwal jemput agar rapi
+      $alamat_tampil     = '-';
+      $jadwal_tampil     = '-';
+      $raw_alamat_jadwal = trim((string) ($detail_order['alamat_jadwal'] ?? ''));
 
-        <div class="table-responsive">
-            <table class="data-table" id="tabelDaftarPesanan">
-                <thead>
-                    <tr>
-                        <th>Kode Nota</th>
-                        <th>Tanggal Masuk</th>
-                        <th>Nama Pelanggan</th>
-                        <th>Jenis Layanan</th>
-                        <th>Berat/Jumlah</th>
-                        <th>Total Harga</th>
-                        <th>Status</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if (count($daftar_order) > 0) : ?>
-                        <?php foreach ($daftar_order as $order) : ?>
-                            <tr>
-                                <td><?= htmlspecialchars($order['kode_nota'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                <td><?= htmlspecialchars(date('d-m-Y', strtotime($order['tanggal_masuk'])), ENT_QUOTES, 'UTF-8'); ?></td>
-                                <td><?= htmlspecialchars($order['nama_pelanggan'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                <td><?= htmlspecialchars($order['nama_layanan'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                <td><?= htmlspecialchars($order['berat_jumlah'] . ' ' . $order['satuan'], ENT_QUOTES, 'UTF-8'); ?></td>
-                                <td>Rp <?= number_format((int) $order['total_harga'], 0, ',', '.'); ?></td>
-                                <td>
-                                    <span class="status-badge status-<?= strtolower(htmlspecialchars($order['status_pesanan'], ENT_QUOTES, 'UTF-8')); ?>">
-                                        <?= htmlspecialchars($order['status_pesanan'], ENT_QUOTES, 'UTF-8'); ?>
-                                    </span>
-                                </td>
-                                <td>
-                                    <a href="detail_pesanan.php?id=<?= (int) $order['id_pesanan']; ?>" class="btn btn-detail">
-                                        Lihat Detail &amp; Nota
-                                    </a>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                    <?php else : ?>
-                        <tr class="empty-row">
-                            <td colspan="8">Belum ada data pesanan</td>
-                        </tr>
-                    <?php endif; ?>
-                </tbody>
-            </table>
-        </div>
-    </section>
+      if ($raw_alamat_jadwal !== '') {
+          $baris_info  = preg_split('/\r\n|\r|\n/', $raw_alamat_jadwal);
+          $sisa_alamat = [];
+          foreach ($baris_info as $baris) {
+              $baris = trim($baris);
+              if (stripos($baris, 'Alamat:') === 0) {
+                  $sisa_alamat[] = trim(substr($baris, strlen('Alamat:')));
+              } elseif (stripos($baris, 'Jadwal:') === 0) {
+                  $jadwal_tampil = trim(substr($baris, strlen('Jadwal:')));
+              } elseif ($baris !== '') {
+                  $sisa_alamat[] = $baris;
+              }
+          }
+          if (count($sisa_alamat) > 0) {
+              $alamat_tampil = implode(', ', $sisa_alamat);
+          }
+      }
 
-<?php else : ?>
-    <!-- ==================================================================== -->
-    <!-- MODE B: Tampilan Detail & Nota 1 Pesanan (?id=...)                   -->
-    <!-- ==================================================================== -->
-    <section class="order-detail-section" id="orderDetailSection" aria-labelledby="detailNotaTitle">
-        <div class="section-header no-print">
-            <h2 class="section-title" id="detailNotaTitle">Detail &amp; Nota Pesanan</h2>
-            <div class="header-actions">
-                <a href="dashboard.php" class="btn btn-secondary">Kembali ke Dashboard</a>
-                <?php if ($detail_order) : ?>
-                    <button type="button" class="btn btn-primary" onclick="window.print()">Cetak Nota</button>
-                <?php endif; ?>
+      // Menghitung ulang subtotal layanan untuk rincian struk
+      $subtotal_layanan = (int) round((int) $detail_order['harga_dasar'] * (float) $detail_order['berat_jumlah']);
+      $opsi_antar_teks  = $label_antar_jemput[$detail_order['opsi_antar_jemput']] ?? $detail_order['opsi_antar_jemput'];
+      $pembayaran_teks  = $label_pembayaran[$detail_order['metode_pembayaran']] ?? $detail_order['metode_pembayaran'];
+      ?>
+
+      <div class="detail-grid">
+        <!-- Kartu Nota Lengkap -->
+        <article class="detail-card nota-card" id="notaPesanan">
+          <div class="detail-card-top">
+            <div>
+              <span class="nota-tag">Nota LaundryGO</span>
+              <h3 class="detail-card-title">Rincian Pesanan <?= htmlspecialchars($detail_order['kode_nota'], ENT_QUOTES, 'UTF-8'); ?></h3>
             </div>
-        </div>
+            <button type="button" onclick="window.print()" class="detail-btn-print no-print">
+              Cetak Nota
+            </button>
+          </div>
 
-        <!-- Notifikasi sukses atau error pembaruan status -->
-        <?php if ($pesan_sukses !== '') : ?>
-            <div class="alert alert-success no-print" role="status">
-                <?= htmlspecialchars($pesan_sukses, ENT_QUOTES, 'UTF-8'); ?>
+          <div class="nota-info-grid">
+            <div class="nota-box">
+              <span class="nota-label">Kode Nota</span>
+              <strong class="nota-value"><?= htmlspecialchars($detail_order['kode_nota'], ENT_QUOTES, 'UTF-8'); ?></strong>
             </div>
-        <?php endif; ?>
 
-        <?php if ($pesan_error !== '') : ?>
-            <div class="alert alert-error no-print" role="alert">
-                <?= htmlspecialchars($pesan_error, ENT_QUOTES, 'UTF-8'); ?>
+            <div class="nota-box">
+              <span class="nota-label">Tanggal Masuk</span>
+              <strong class="nota-value"><?= htmlspecialchars(date('d-m-Y', strtotime($detail_order['tanggal_masuk'])), ENT_QUOTES, 'UTF-8'); ?></strong>
             </div>
-        <?php endif; ?>
 
-        <?php if (!$detail_order) : ?>
-            <div class="alert alert-error" role="alert">
-                Data pesanan tidak ditemukan.
+            <div class="nota-box">
+              <span class="nota-label">Estimasi Selesai</span>
+              <strong class="nota-value"><?= htmlspecialchars(date('d-m-Y', strtotime($detail_order['estimasi_selesai'])), ENT_QUOTES, 'UTF-8'); ?></strong>
             </div>
-            <p><a href="detail_pesanan.php" class="btn btn-secondary">Lihat Daftar Pesanan</a></p>
-        <?php else : ?>
-            <?php
-            // Memisahkan isi kolom `alamat_jadwal` menjadi alamat dan jadwal jemput agar rapi
-            $alamat_tampil = '-';
-            $jadwal_tampil = '-';
-            $raw_alamat_jadwal = trim((string) ($detail_order['alamat_jadwal'] ?? ''));
 
-            if ($raw_alamat_jadwal !== '') {
-                $baris_info = preg_split('/\r\n|\r|\n/', $raw_alamat_jadwal);
-                $sisa_alamat = [];
-                foreach ($baris_info as $baris) {
-                    $baris = trim($baris);
-                    if (stripos($baris, 'Alamat:') === 0) {
-                        $sisa_alamat[] = trim(substr($baris, strlen('Alamat:')));
-                    } elseif (stripos($baris, 'Jadwal:') === 0) {
-                        $jadwal_tampil = trim(substr($baris, strlen('Jadwal:')));
-                    } elseif ($baris !== '') {
-                        $sisa_alamat[] = $baris;
-                    }
-                }
-                if (count($sisa_alamat) > 0) {
-                    $alamat_tampil = implode(', ', $sisa_alamat);
-                }
-            }
+            <div class="nota-box">
+              <span class="nota-label">Status Saat Ini</span>
+              <strong class="nota-value status-badge"><?= htmlspecialchars($detail_order['status_pesanan'], ENT_QUOTES, 'UTF-8'); ?></strong>
+            </div>
 
-            // Menghitung ulang subtotal layanan untuk rincian struk
-            $subtotal_layanan = (int) round((int) $detail_order['harga_dasar'] * (float) $detail_order['berat_jumlah']);
-            $opsi_antar_teks  = $label_antar_jemput[$detail_order['opsi_antar_jemput']] ?? $detail_order['opsi_antar_jemput'];
-            $pembayaran_teks  = $label_pembayaran[$detail_order['metode_pembayaran']] ?? $detail_order['metode_pembayaran'];
-            ?>
+            <div class="nota-box">
+              <span class="nota-label">Nama Pelanggan</span>
+              <strong class="nota-value"><?= htmlspecialchars($detail_order['nama_pelanggan'], ENT_QUOTES, 'UTF-8'); ?></strong>
+            </div>
 
-            <!-- Kartu Nota Pesanan -->
-            <article class="receipt-card" id="notaPesanan">
-                <header class="receipt-header">
-                    <div class="receipt-brand">
-                        <h3>LaundryGo</h3>
-                        <p>Nota Transaksi Laundry</p>
-                    </div>
-                    <div class="receipt-meta">
-                        <p><strong>Kode Nota:</strong> <?= htmlspecialchars($detail_order['kode_nota'], ENT_QUOTES, 'UTF-8'); ?></p>
-                        <p><strong>Tanggal Masuk:</strong> <?= htmlspecialchars(date('d-m-Y', strtotime($detail_order['tanggal_masuk'])), ENT_QUOTES, 'UTF-8'); ?></p>
-                        <p><strong>Estimasi Selesai:</strong> <?= htmlspecialchars(date('d-m-Y', strtotime($detail_order['estimasi_selesai'])), ENT_QUOTES, 'UTF-8'); ?></p>
-                        <p>
-                            <strong>Status Saat Ini:</strong>
-                            <span class="status-badge status-<?= strtolower(htmlspecialchars($detail_order['status_pesanan'], ENT_QUOTES, 'UTF-8')); ?>">
-                                <?= htmlspecialchars($detail_order['status_pesanan'], ENT_QUOTES, 'UTF-8'); ?>
-                            </span>
-                        </p>
-                    </div>
-                </header>
+            <div class="nota-box">
+              <span class="nota-label">No. HP / WhatsApp</span>
+              <strong class="nota-value"><?= htmlspecialchars($detail_order['no_hp'], ENT_QUOTES, 'UTF-8'); ?></strong>
+            </div>
 
-                <div class="receipt-grid">
-                    <!-- Blok Data Pelanggan -->
-                    <section class="receipt-block" aria-labelledby="infoPelangganTitle">
-                        <h4 id="infoPelangganTitle">Data Pelanggan</h4>
-                        <dl class="detail-list">
-                            <dt>Nama Pelanggan</dt>
-                            <dd><?= htmlspecialchars($detail_order['nama_pelanggan'], ENT_QUOTES, 'UTF-8'); ?></dd>
+            <div class="nota-box">
+              <span class="nota-label">Alamat</span>
+              <strong class="nota-value"><?= htmlspecialchars($alamat_tampil, ENT_QUOTES, 'UTF-8'); ?></strong>
+            </div>
 
-                            <dt>No. HP / WhatsApp</dt>
-                            <dd><?= htmlspecialchars($detail_order['no_hp'], ENT_QUOTES, 'UTF-8'); ?></dd>
+            <div class="nota-box">
+              <span class="nota-label">Jenis Layanan</span>
+              <strong class="nota-value"><?= htmlspecialchars($detail_order['nama_layanan'], ENT_QUOTES, 'UTF-8'); ?></strong>
+            </div>
 
-                            <dt>Alamat</dt>
-                            <dd><?= htmlspecialchars($alamat_tampil, ENT_QUOTES, 'UTF-8'); ?></dd>
-                        </dl>
-                    </section>
+            <div class="nota-box">
+              <span class="nota-label">Berat / Jumlah</span>
+              <strong class="nota-value"><?= htmlspecialchars($detail_order['berat_jumlah'] . ' ' . $detail_order['satuan'], ENT_QUOTES, 'UTF-8'); ?></strong>
+            </div>
 
-                    <!-- Blok Rincian Cucian -->
-                    <section class="receipt-block" aria-labelledby="infoCucianTitle">
-                        <h4 id="infoCucianTitle">Rincian Cucian</h4>
-                        <dl class="detail-list">
-                            <dt>Jenis Layanan</dt>
-                            <dd><?= htmlspecialchars($detail_order['nama_layanan'], ENT_QUOTES, 'UTF-8'); ?></dd>
+            <div class="nota-box">
+              <span class="nota-label">Parfum</span>
+              <strong class="nota-value"><?= htmlspecialchars($detail_order['jenis_parfum'], ENT_QUOTES, 'UTF-8'); ?></strong>
+            </div>
 
-                            <dt>Berat / Jumlah</dt>
-                            <dd><?= htmlspecialchars($detail_order['berat_jumlah'] . ' ' . $detail_order['satuan'], ENT_QUOTES, 'UTF-8'); ?></dd>
+            <div class="nota-box">
+              <span class="nota-label">Antar-Jemput</span>
+              <strong class="nota-value"><?= htmlspecialchars($opsi_antar_teks, ENT_QUOTES, 'UTF-8'); ?></strong>
+            </div>
 
-                            <dt>Parfum</dt>
-                            <dd><?= htmlspecialchars($detail_order['jenis_parfum'], ENT_QUOTES, 'UTF-8'); ?></dd>
-                        </dl>
-                    </section>
+            <div class="nota-box">
+              <span class="nota-label">Jadwal Jemput / Antar</span>
+              <strong class="nota-value"><?= htmlspecialchars($jadwal_tampil, ENT_QUOTES, 'UTF-8'); ?></strong>
+            </div>
 
-                    <!-- Blok Info Antar-Jemput -->
-                    <section class="receipt-block" aria-labelledby="infoAntarJemputTitle">
-                        <h4 id="infoAntarJemputTitle">Info Antar-Jemput</h4>
-                        <dl class="detail-list">
-                            <dt>Jenis Antar-Jemput</dt>
-                            <dd><?= htmlspecialchars($opsi_antar_teks, ENT_QUOTES, 'UTF-8'); ?></dd>
+            <div class="nota-box">
+              <span class="nota-label">Tarif Dasar</span>
+              <strong class="nota-value">Rp <?= number_format((int) $detail_order['harga_dasar'], 0, ',', '.'); ?> / <?= htmlspecialchars($detail_order['satuan'], ENT_QUOTES, 'UTF-8'); ?></strong>
+            </div>
 
-                            <dt>Jadwal Jemput / Antar</dt>
-                            <dd><?= htmlspecialchars($jadwal_tampil, ENT_QUOTES, 'UTF-8'); ?></dd>
-                        </dl>
-                    </section>
+            <div class="nota-box">
+              <span class="nota-label">Subtotal Layanan</span>
+              <strong class="nota-value">Rp <?= number_format($subtotal_layanan, 0, ',', '.'); ?></strong>
+            </div>
 
-                    <!-- Blok Rincian Biaya -->
-                    <section class="receipt-block" aria-labelledby="infoBiayaTitle">
-                        <h4 id="infoBiayaTitle">Rincian Biaya</h4>
-                        <dl class="detail-list">
-                            <dt>Tarif Dasar</dt>
-                            <dd>Rp <?= number_format((int) $detail_order['harga_dasar'], 0, ',', '.'); ?> / <?= htmlspecialchars($detail_order['satuan'], ENT_QUOTES, 'UTF-8'); ?></dd>
+            <div class="nota-box">
+              <span class="nota-label">Biaya Antar-Jemput</span>
+              <strong class="nota-value">Rp <?= number_format((int) $detail_order['biaya_antar_jemput'], 0, ',', '.'); ?></strong>
+            </div>
 
-                            <dt>Subtotal Layanan</dt>
-                            <dd>Rp <?= number_format($subtotal_layanan, 0, ',', '.'); ?></dd>
+            <div class="nota-box">
+              <span class="nota-label">Diskon</span>
+              <strong class="nota-value">- Rp <?= number_format((int) $detail_order['diskon'], 0, ',', '.'); ?></strong>
+            </div>
 
-                            <dt>Biaya Antar-Jemput</dt>
-                            <dd>Rp <?= number_format((int) $detail_order['biaya_antar_jemput'], 0, ',', '.'); ?></dd>
+            <div class="nota-box">
+              <span class="nota-label">Metode Pembayaran</span>
+              <strong class="nota-value"><?= htmlspecialchars($pembayaran_teks, ENT_QUOTES, 'UTF-8'); ?></strong>
+            </div>
 
-                            <dt>Diskon</dt>
-                            <dd>- Rp <?= number_format((int) $detail_order['diskon'], 0, ',', '.'); ?></dd>
+            <div class="nota-box">
+              <span class="nota-label">Total Tagihan</span>
+              <strong class="nota-value nota-total">Rp <?= number_format((int) $detail_order['total_harga'], 0, ',', '.'); ?></strong>
+            </div>
+          </div>
+        </article>
 
-                            <dt>Total Harga</dt>
-                            <dd><strong>Rp <?= number_format((int) $detail_order['total_harga'], 0, ',', '.'); ?></strong></dd>
+        <!-- Form Ubah Status Pesanan -->
+        <aside class="detail-card status-card no-print" id="formUpdateStatusSection">
+          <div class="detail-card-top">
+            <h3 class="detail-card-title">Perbarui Status Pesanan</h3>
+            <span class="detail-pill">Admin</span>
+          </div>
 
-                            <dt>Metode Pembayaran</dt>
-                            <dd><?= htmlspecialchars($pembayaran_teks, ENT_QUOTES, 'UTF-8'); ?></dd>
-                        </dl>
-                    </section>
-                </div>
-            </article>
+          <form action="detail_pesanan.php?id=<?= (int) $detail_order['id_pesanan']; ?>" method="POST" class="status-form">
+            <div class="form-group">
+              <label for="status_pesanan" class="form-label">Status Cucian</label>
+              <select id="status_pesanan" name="status_pesanan" class="form-control" required>
+                <?php foreach ($daftar_status as $status_opsi) : ?>
+                  <option value="<?= htmlspecialchars($status_opsi, ENT_QUOTES, 'UTF-8'); ?>" <?= $detail_order['status_pesanan'] === $status_opsi ? 'selected' : ''; ?>>
+                    <?= htmlspecialchars($status_opsi, ENT_QUOTES, 'UTF-8'); ?>
+                  </option>
+                <?php endforeach; ?>
+              </select>
+            </div>
 
-            <!-- Form Ubah Status Pesanan (tidak ikut tercetak saat print) -->
-            <section class="status-update-card no-print" id="formUpdateStatusSection" aria-labelledby="ubahStatusTitle">
-                <h3 id="ubahStatusTitle">Perbarui Status Pesanan</h3>
-                <form action="detail_pesanan.php?id=<?= (int) $detail_order['id_pesanan']; ?>" method="POST" class="status-form">
-                    <div class="form-group">
-                        <label for="status_pesanan" class="form-label">Status Cucian</label>
-                        <select id="status_pesanan" name="status_pesanan" class="form-control" required>
-                            <?php foreach ($daftar_status as $status_opsi) : ?>
-                                <option value="<?= htmlspecialchars($status_opsi, ENT_QUOTES, 'UTF-8'); ?>" <?= $detail_order['status_pesanan'] === $status_opsi ? 'selected' : ''; ?>>
-                                    <?= htmlspecialchars($status_opsi, ENT_QUOTES, 'UTF-8'); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn-primary">Simpan Perubahan Status</button>
-                    </div>
-                </form>
-            </section>
-        <?php endif; ?>
-    </section>
-<?php endif; ?>
+            <button type="submit" class="detail-btn-primary detail-btn-full">
+              Simpan Status Pesanan
+            </button>
+          </form>
+        </aside>
+      </div>
+    <?php endif; ?>
+  <?php endif; ?>
+</section>
 
 <?php
 // Memanggil kerangka layout bagian bawah

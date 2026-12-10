@@ -1,78 +1,3 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login Admin — LaundryGO</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body class="auth-body">
-  <!-- Latar belakang busa/gelembung bergerak -->
-  <div class="bubble-field" aria-hidden="true">
-    <span class="bubble b1"></span>
-    <span class="bubble b2"></span>
-    <span class="bubble b3"></span>
-    <span class="bubble b4"></span>
-    <span class="bubble b5"></span>
-    <span class="bubble b6"></span>
-    <span class="bubble b7"></span>
-    <span class="bubble b8"></span>
-  </div>
-
-  <main class="auth-wrapper">
-    <section class="auth-card" aria-labelledby="loginTitle">
-      <div class="auth-header">
-        <div class="auth-top-row">
-          <span class="auth-badge">LaundryGO</span>
-          <span class="admin-pill">Khusus Admin Toko</span>
-        </div>
-        <h1 id="loginTitle" class="auth-title">Portal Admin Laundry</h1>
-        <p class="auth-subtitle">
-          Masuk untuk mengelola pesanan cucian, pelanggan, dan operasional outlet. Akses ini hanya untuk admin toko.
-        </p>
-      </div>
-
-      <form action="" method="POST" class="auth-form">
-        <div class="form-group">
-          <label for="username" class="form-label">Username / Email Admin</label>
-          <input
-            type="text"
-            id="username"
-            name="username"
-            class="form-control"
-            placeholder="contoh: admin@laundrygo.id"
-            autocomplete="username"
-            required
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="password" class="form-label">Password Admin</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            class="form-control"
-            placeholder="Masukkan password admin"
-            autocomplete="current-password"
-            required
-          >
-        </div>
-
-        <div class="auth-note">
-          Halaman ini khusus pengelola/admin toko. Pelanggan tidak perlu login untuk melihat beranda.
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-block">Masuk ke Panel Admin</button>
-      </form>
-
-      <div class="auth-footer">
-        <p><a href="index.php">&larr; Kembali ke Beranda Pelanggan</a></p>
-      </div>
-    </section>
-  </main>
-</body>
-</html>
 <?php
 /**
  * ============================================================================
@@ -144,70 +69,85 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk Admin &mdash; LaundryGo</title>
-
-    <!-- Stylesheet Utama LaundryGo -->
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin &mdash; LaundryGO</title>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="auth-body">
-    <main class="auth-wrapper">
-        <section class="auth-card" aria-labelledby="loginTitle">
-            <!-- Header Brand Login -->
-            <div class="auth-header">
-                <div class="brand-logo brand-logo-lg" aria-hidden="true">LG</div>
-                <h1 class="auth-title" id="loginTitle">LaundryGo</h1>
-                <p class="auth-subtitle">Silakan masuk untuk mengelola transaksi kasir laundry.</p>
-            </div>
+  <!-- Latar belakang busa/gelembung bergerak -->
+  <div class="bubble-field" aria-hidden="true">
+    <span class="bubble b1"></span>
+    <span class="bubble b2"></span>
+    <span class="bubble b3"></span>
+    <span class="bubble b4"></span>
+    <span class="bubble b5"></span>
+    <span class="bubble b6"></span>
+    <span class="bubble b7"></span>
+    <span class="bubble b8"></span>
+  </div>
 
-            <!-- Pesan error sederhana jika login gagal -->
-            <?php if ($error_pesan !== '') : ?>
-                <div class="alert alert-error" role="alert">
-                    <?= htmlspecialchars($error_pesan, ENT_QUOTES, 'UTF-8'); ?>
-                </div>
-            <?php endif; ?>
+  <main class="auth-wrapper">
+    <section class="auth-card" aria-labelledby="loginTitle">
+      <div class="auth-header">
+        <div class="auth-top-row">
+          <span class="auth-badge">LaundryGO</span>
+          <span class="admin-pill">Khusus Admin Toko</span>
+        </div>
+        <h1 id="loginTitle" class="auth-title">Portal Admin Laundry</h1>
+        <p class="auth-subtitle">
+          Masuk untuk mengelola pesanan cucian, pelanggan, dan operasional outlet. Akses ini hanya untuk admin toko.
+        </p>
+      </div>
 
-            <!-- Form Login Admin -->
-            <form action="" method="POST" class="auth-form">
-                <div class="form-group">
-                    <label for="username" class="form-label">Username</label>
-                    <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        class="form-control"
-                        placeholder="Masukkan username admin"
-                        value="<?= htmlspecialchars($username_input, ENT_QUOTES, 'UTF-8'); ?>"
-                        autocomplete="username"
-                        required
-                    >
-                </div>
+      <!-- Pesan error sederhana jika login gagal -->
+      <?php if ($error_pesan !== '') : ?>
+        <div class="auth-note" role="alert">
+          <?= htmlspecialchars($error_pesan, ENT_QUOTES, 'UTF-8'); ?>
+        </div>
+      <?php endif; ?>
 
-                <div class="form-group">
-                    <label for="password" class="form-label">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        class="form-control"
-                        placeholder="Masukkan password"
-                        autocomplete="current-password"
-                        required
-                    >
-                </div>
+      <form action="" method="POST" class="auth-form">
+        <div class="form-group">
+          <label for="username" class="form-label">Username Admin</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-control"
+            placeholder="Masukkan username admin"
+            value="<?= htmlspecialchars($username_input, ENT_QUOTES, 'UTF-8'); ?>"
+            autocomplete="username"
+            required
+          >
+        </div>
 
-                <button type="submit" class="btn btn-primary btn-block">Masuk</button>
-            </form>
+        <div class="form-group">
+          <label for="password" class="form-label">Password Admin</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="Masukkan password admin"
+            autocomplete="current-password"
+            required
+          >
+        </div>
 
-            <div class="auth-footer">
-                <p><a href="index.php">&larr; Kembali ke Beranda Pelanggan</a></p>
-                <p>&copy; <?= date('Y'); ?> LaundryGo &bull; Panel Kasir Admin</p>
-            </div>
-        </section>
-    </main>
+        <div class="auth-note">
+          Halaman ini khusus pengelola/admin toko. Pelanggan tidak perlu login untuk melihat beranda.
+        </div>
 
-    <!-- Script Utama LaundryGo -->
-    <script src="assets/js/script.js"></script>
+        <button type="submit" class="btn btn-primary btn-block">Masuk ke Panel Admin</button>
+      </form>
+
+      <div class="auth-footer">
+        <p><a href="index.php">&larr; Kembali ke Beranda Pelanggan</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/script.js"></script>
 </body>
 </html>

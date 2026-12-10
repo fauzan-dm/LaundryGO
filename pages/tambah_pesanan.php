@@ -22,139 +22,6 @@ if (!isset($_SESSION['id_admin'])) {
 // Memanggil file koneksi database MySQL
 require_once '../config/koneksi.php';
 
-<section class="order-form-page">
-  <div class="order-banner">
-    <div>
-      <span class="order-kicker">Transaksi Kasir Baru</span>
-      <h2 class="order-title">Tambah Pesanan Laundry</h2>
-      <p class="order-subtitle">
-        Pilih layanan agar harga dasar terisi otomatis, lalu sesuaikan berat/jumlah atau harga bila perlu sebelum disimpan.
-      </p>
-    </div>
-    <div class="order-actions">
-      <a href="dashboard.php" class="order-btn-secondary">Kembali ke Dashboard</a>
-    </div>
-  </div>
-
-  <div class="order-layout-grid">
-    <!-- Kolom Kiri: Form Input Pesanan -->
-    <div class="order-card">
-      <div class="order-card-head">
-        <h3 class="order-card-title">Data Transaksi Cucian</h3>
-        <span class="order-pill">Tarif Semi-Otomatis</span>
-      </div>
-
-      <!-- Pertahankan action, method, dan atribut name sesuai handler PHP backend -->
-      <form action="" method="POST" class="order-form">
-        <div class="order-row-2">
-          <div class="form-group">
-            <label for="nama_pelanggan" class="form-label">Nama Pelanggan</label>
-            <input
-              type="text"
-              id="nama_pelanggan"
-              name="nama_pelanggan"
-              class="form-control"
-              placeholder="Contoh: Rina Sari"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="no_hp" class="form-label">No. HP / WhatsApp</label>
-            <input
-              type="text"
-              id="no_hp"
-              name="no_hp"
-              class="form-control"
-              placeholder="Contoh: 081234567890"
-            >
-          </div>
-        </div>
-
-        <div class="order-row-2">
-          <div class="form-group">
-            <label for="id_layanan" class="form-label">Jenis Layanan</label>
-            <select id="id_layanan" name="id_layanan" class="form-control" required>
-              <option value="">-- Pilih Layanan --</option>
-              <!-- Loop data dari tabel 'layanan' di sini jika sudah tersedia -->
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="berat_jumlah" class="form-label">Berat (kg) / Jumlah</label>
-            <input
-              type="number"
-              step="0.1"
-              min="0.1"
-              id="berat_jumlah"
-              name="berat_jumlah"
-              class="form-control"
-              placeholder="Contoh: 3.5"
-              required
-            >
-          </div>
-        </div>
-
-        <div class="order-row-2">
-          <div class="form-group">
-            <label for="harga_satuan" class="form-label">Harga Dasar (Bisa Diedit Manual)</label>
-            <input
-              type="number"
-              min="0"
-              id="harga_satuan"
-              name="harga_satuan"
-              class="form-control"
-              placeholder="Otomatis dari layanan"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="total_harga" class="form-label">Total Bayar</label>
-            <input
-              type="number"
-              min="0"
-              id="total_harga"
-              name="total_harga"
-              class="form-control order-total-input"
-              placeholder="0"
-              required
-            >
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="catatan" class="form-label">Catatan Cucian (Opsional)</label>
-          <textarea
-            id="catatan"
-            name="catatan"
-            rows="3"
-            class="form-control order-textarea"
-            placeholder="Contoh: Pisahkan pakaian putih, pewangi lavender..."
-          ></textarea>
-        </div>
-
-        <div class="order-submit-row">
-          <button type="submit" class="order-btn-primary">Simpan Pesanan</button>
-          <button type="reset" class="order-btn-secondary">Reset Form</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- Kolom Kanan: Panduan Singkat Kasir -->
-    <aside class="order-side-card">
-      <div class="order-card-head">
-        <h3 class="order-card-title">Panduan Kasir</h3>
-        <span class="order-pill">LaundryGO</span>
-      </div>
-      <ul class="order-tips">
-        <li>Pilih layanan terlebih dahulu agar harga dasar terisi otomatis dari daftar layanan.</li>
-        <li>Harga dasar tetap dapat diubah manual bila ada penyesuaian promo atau kondisi cucian khusus.</li>
-        <li>Pastikan nama pelanggan dan total bayar sudah sesuai sebelum menekan <strong>Simpan Pesanan</strong>.</li>
-      </ul>
-    </aside>
-  </div>
-</section>
 // Mengatur judul halaman, menu aktif di sidebar, dan path dasar aset
 $page_title  = 'Tambah Pesanan';
 $active_menu = 'tambah_pesanan';
@@ -348,205 +215,244 @@ require_once '../includes/header.php';
 require_once '../includes/sidebar.php';
 ?>
 
-<!-- Bagian Form Tambah Pesanan -->
-<section class="order-form-section" id="orderFormSection" aria-labelledby="formPesananTitle">
-    <div class="section-header">
-        <h2 class="section-title" id="formPesananTitle">Input Pesanan Laundry Baru</h2>
-        <a href="dashboard.php" class="btn btn-secondary">Kembali ke Dashboard</a>
+<section class="order-form-page" id="orderFormSection" aria-labelledby="formPesananTitle">
+  <div class="order-banner">
+    <div>
+      <span class="order-kicker">Transaksi Kasir Baru</span>
+      <h2 class="order-title" id="formPesananTitle">Tambah Pesanan Laundry</h2>
+      <p class="order-subtitle">
+        Pilih layanan agar harga dasar terisi otomatis, lalu sesuaikan berat/jumlah atau harga bila perlu sebelum disimpan.
+      </p>
+    </div>
+    <div class="order-actions">
+      <a href="dashboard.php" class="order-btn-secondary">Kembali ke Dashboard</a>
+    </div>
+  </div>
+
+  <?php if ($error_pesan !== '') : ?>
+    <div class="auth-note" role="alert">
+      <?= htmlspecialchars($error_pesan, ENT_QUOTES, 'UTF-8'); ?>
+    </div>
+  <?php endif; ?>
+
+  <div class="order-layout-grid">
+    <!-- Kolom Kiri: Form Input Pesanan -->
+    <div class="order-card">
+      <div class="order-card-head">
+        <h3 class="order-card-title">Data Transaksi Cucian</h3>
+        <span class="order-pill">Tarif Semi-Otomatis</span>
+      </div>
+
+      <form action="" method="POST" class="order-form" id="formTambahPesanan">
+        <!-- Data Pelanggan -->
+        <div class="order-row-2">
+          <div class="form-group">
+            <label for="nama_pelanggan" class="form-label">Nama Pelanggan</label>
+            <input
+              type="text"
+              id="nama_pelanggan"
+              name="nama_pelanggan"
+              class="form-control"
+              placeholder="Contoh: Budi Santoso"
+              value="<?= htmlspecialchars($form_data['nama_pelanggan'], ENT_QUOTES, 'UTF-8'); ?>"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="no_hp" class="form-label">No. HP / WhatsApp</label>
+            <input
+              type="text"
+              id="no_hp"
+              name="no_hp"
+              class="form-control"
+              placeholder="Contoh: 081234567890"
+              value="<?= htmlspecialchars($form_data['no_hp'], ENT_QUOTES, 'UTF-8'); ?>"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="alamat" class="form-label">Alamat Pelanggan</label>
+          <textarea
+            id="alamat"
+            name="alamat"
+            rows="3"
+            class="form-control order-textarea"
+            placeholder="Masukkan alamat lengkap (opsional jika datang sendiri)"
+          ><?= htmlspecialchars($form_data['alamat'], ENT_QUOTES, 'UTF-8'); ?></textarea>
+        </div>
+
+        <!-- Detail Cucian (Tarif Hybrid Semi-Otomatis) -->
+        <div class="order-row-2">
+          <div class="form-group">
+            <label for="id_layanan" class="form-label">Jenis Layanan</label>
+            <select id="id_layanan" name="id_layanan" class="form-control" required>
+              <option value="">-- Pilih Jenis Layanan --</option>
+              <?php foreach ($daftar_layanan as $layanan) : ?>
+                <?php $selected = ((string) $layanan['id_layanan'] === $form_data['id_layanan']) ? 'selected' : ''; ?>
+                <option
+                  value="<?= (int) $layanan['id_layanan']; ?>"
+                  data-harga="<?= (int) $layanan['harga_standar']; ?>"
+                  data-satuan="<?= htmlspecialchars($layanan['satuan'], ENT_QUOTES, 'UTF-8'); ?>"
+                  <?= $selected; ?>
+                >
+                  <?= htmlspecialchars($layanan['nama_layanan'], ENT_QUOTES, 'UTF-8'); ?>
+                  (Rp <?= number_format((int) $layanan['harga_standar'], 0, ',', '.'); ?> / <?= htmlspecialchars($layanan['satuan'], ENT_QUOTES, 'UTF-8'); ?>)
+                </option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="berat_jumlah" class="form-label">
+              Berat / Jumlah (<span id="labelSatuanBerat">Kg / Pcs</span>)
+            </label>
+            <input
+              type="number"
+              id="berat_jumlah"
+              name="berat_jumlah"
+              class="form-control"
+              min="0.1"
+              step="0.01"
+              placeholder="Contoh: 2.5"
+              value="<?= htmlspecialchars($form_data['berat_jumlah'], ENT_QUOTES, 'UTF-8'); ?>"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="order-row-2">
+          <div class="form-group">
+            <label for="harga_dasar" class="form-label">
+              Harga Dasar per <span id="labelSatuanHarga">Satuan</span> (Bisa Diedit Manual)
+            </label>
+            <input
+              type="number"
+              id="harga_dasar"
+              name="harga_dasar"
+              class="form-control"
+              min="0"
+              step="100"
+              placeholder="Otomatis dari layanan"
+              value="<?= htmlspecialchars($form_data['harga_dasar'], ENT_QUOTES, 'UTF-8'); ?>"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="parfum" class="form-label">Pilihan Parfum</label>
+            <select id="parfum" name="parfum" class="form-control" required>
+              <?php foreach ($opsi_parfum as $parfum) : ?>
+                <option value="<?= htmlspecialchars($parfum, ENT_QUOTES, 'UTF-8'); ?>" <?= $form_data['parfum'] === $parfum ? 'selected' : ''; ?>>
+                  <?= htmlspecialchars($parfum, ENT_QUOTES, 'UTF-8'); ?>
+                </option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+        </div>
+
+        <!-- Opsi Antar-Jemput & Jadwal -->
+        <div class="order-row-2">
+          <div class="form-group">
+            <label for="jenis_antar_jemput" class="form-label">Opsi Antar-Jemput</label>
+            <select id="jenis_antar_jemput" name="jenis_antar_jemput" class="form-control" required>
+              <?php foreach ($opsi_antar_jemput as $kode => $detail) : ?>
+                <option
+                  value="<?= htmlspecialchars($kode, ENT_QUOTES, 'UTF-8'); ?>"
+                  data-biaya="<?= (int) $detail['biaya']; ?>"
+                  <?= $form_data['jenis_antar_jemput'] === $kode ? 'selected' : ''; ?>
+                >
+                  <?= htmlspecialchars($detail['label'], ENT_QUOTES, 'UTF-8'); ?>
+                  (Rp <?= number_format((int) $detail['biaya'], 0, ',', '.'); ?>)
+                </option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="jadwal_jemput" class="form-label">Jadwal Jemput / Antar</label>
+            <input
+              type="datetime-local"
+              id="jadwal_jemput"
+              name="jadwal_jemput"
+              class="form-control"
+              value="<?= htmlspecialchars($form_data['jadwal_jemput'], ENT_QUOTES, 'UTF-8'); ?>"
+            >
+          </div>
+        </div>
+
+        <!-- Pembayaran & Diskon -->
+        <div class="order-row-2">
+          <div class="form-group">
+            <label for="diskon" class="form-label">Diskon (Rp)</label>
+            <input
+              type="number"
+              id="diskon"
+              name="diskon"
+              class="form-control"
+              min="0"
+              step="500"
+              value="<?= htmlspecialchars($form_data['diskon'], ENT_QUOTES, 'UTF-8'); ?>"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="metode_pembayaran" class="form-label">Metode Pembayaran</label>
+            <select id="metode_pembayaran" name="metode_pembayaran" class="form-control" required>
+              <?php foreach ($opsi_pembayaran as $kode => $label) : ?>
+                <option value="<?= htmlspecialchars($kode, ENT_QUOTES, 'UTF-8'); ?>" <?= $form_data['metode_pembayaran'] === $kode ? 'selected' : ''; ?>>
+                  <?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?>
+                </option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+        </div>
+
+        <div class="order-submit-row">
+          <button type="submit" class="order-btn-primary">Simpan Pesanan</button>
+          <button type="reset" class="order-btn-secondary">Reset Form</button>
+        </div>
+      </form>
     </div>
 
-    <!-- Pesan error validasi jika ada data yang kurang tepat -->
-    <?php if ($error_pesan !== '') : ?>
-        <div class="alert alert-error" role="alert">
-            <?= htmlspecialchars($error_pesan, ENT_QUOTES, 'UTF-8'); ?>
+    <!-- Kolom Kanan: Ringkasan Estimasi Biaya & Panduan Kasir -->
+    <aside class="order-side-card">
+      <div class="order-card-head">
+        <h3 class="order-card-title">Ringkasan Biaya</h3>
+        <span class="order-pill">LaundryGO</span>
+      </div>
+
+      <div class="nota-info-grid" id="ringkasanHarga">
+        <div class="nota-box">
+          <span class="nota-label">Subtotal Layanan</span>
+          <strong class="nota-value" id="previewSubtotal">Rp 0</strong>
         </div>
-    <?php endif; ?>
-
-    <form action="" method="POST" class="order-form" id="formTambahPesanan">
-        <!-- Kelompok 1: Data Pelanggan -->
-        <fieldset class="form-section">
-            <legend class="form-section-title">1. Data Pelanggan</legend>
-
-            <div class="form-group">
-                <label for="nama_pelanggan" class="form-label">Nama Pelanggan</label>
-                <input
-                    type="text"
-                    id="nama_pelanggan"
-                    name="nama_pelanggan"
-                    class="form-control"
-                    placeholder="Contoh: Budi Santoso"
-                    value="<?= htmlspecialchars($form_data['nama_pelanggan'], ENT_QUOTES, 'UTF-8'); ?>"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="no_hp" class="form-label">Nomor HP / WhatsApp</label>
-                <input
-                    type="text"
-                    id="no_hp"
-                    name="no_hp"
-                    class="form-control"
-                    placeholder="Contoh: 081234567890"
-                    value="<?= htmlspecialchars($form_data['no_hp'], ENT_QUOTES, 'UTF-8'); ?>"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="alamat" class="form-label">Alamat Pelanggan</label>
-                <textarea
-                    id="alamat"
-                    name="alamat"
-                    class="form-control"
-                    rows="3"
-                    placeholder="Masukkan alamat lengkap (opsional jika ambil sendiri)"
-                ><?= htmlspecialchars($form_data['alamat'], ENT_QUOTES, 'UTF-8'); ?></textarea>
-            </div>
-        </fieldset>
-
-        <!-- Kelompok 2: Detail Cucian (Tarif Hybrid Semi-Otomatis) -->
-        <fieldset class="form-section">
-            <legend class="form-section-title">2. Detail Cucian &amp; Tarif Hybrid</legend>
-
-            <div class="form-group">
-                <label for="id_layanan" class="form-label">Jenis Layanan</label>
-                <select id="id_layanan" name="id_layanan" class="form-control" required>
-                    <option value="">-- Pilih Jenis Layanan --</option>
-                    <?php foreach ($daftar_layanan as $layanan) : ?>
-                        <?php $selected = ((string) $layanan['id_layanan'] === $form_data['id_layanan']) ? 'selected' : ''; ?>
-                        <option
-                            value="<?= (int) $layanan['id_layanan']; ?>"
-                            data-harga="<?= (int) $layanan['harga_standar']; ?>"
-                            data-satuan="<?= htmlspecialchars($layanan['satuan'], ENT_QUOTES, 'UTF-8'); ?>"
-                            <?= $selected; ?>
-                        >
-                            <?= htmlspecialchars($layanan['nama_layanan'], ENT_QUOTES, 'UTF-8'); ?>
-                            (Rp <?= number_format((int) $layanan['harga_standar'], 0, ',', '.'); ?> / <?= htmlspecialchars($layanan['satuan'], ENT_QUOTES, 'UTF-8'); ?>)
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="harga_dasar" class="form-label">
-                    Harga Dasar per <span id="labelSatuanHarga">Satuan</span> (Rp)
-                </label>
-                <input
-                    type="number"
-                    id="harga_dasar"
-                    name="harga_dasar"
-                    class="form-control"
-                    min="0"
-                    step="100"
-                    placeholder="Terisi otomatis saat memilih layanan (bisa diubah manual)"
-                    value="<?= htmlspecialchars($form_data['harga_dasar'], ENT_QUOTES, 'UTF-8'); ?>"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="berat_jumlah" class="form-label">
-                    Berat / Jumlah (<span id="labelSatuanBerat">Kg / Pcs</span>)
-                </label>
-                <input
-                    type="number"
-                    id="berat_jumlah"
-                    name="berat_jumlah"
-                    class="form-control"
-                    min="0.1"
-                    step="0.01"
-                    placeholder="Contoh: 2.5"
-                    value="<?= htmlspecialchars($form_data['berat_jumlah'], ENT_QUOTES, 'UTF-8'); ?>"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="parfum" class="form-label">Pilihan Parfum</label>
-                <select id="parfum" name="parfum" class="form-control" required>
-                    <?php foreach ($opsi_parfum as $parfum) : ?>
-                        <option value="<?= htmlspecialchars($parfum, ENT_QUOTES, 'UTF-8'); ?>" <?= $form_data['parfum'] === $parfum ? 'selected' : ''; ?>>
-                            <?= htmlspecialchars($parfum, ENT_QUOTES, 'UTF-8'); ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-        </fieldset>
-
-        <!-- Kelompok 3: Opsi Antar-Jemput & Jadwal -->
-        <fieldset class="form-section">
-            <legend class="form-section-title">3. Opsi Antar-Jemput &amp; Jadwal</legend>
-
-            <div class="form-group">
-                <label for="jenis_antar_jemput" class="form-label">Jenis Antar-Jemput</label>
-                <select id="jenis_antar_jemput" name="jenis_antar_jemput" class="form-control" required>
-                    <?php foreach ($opsi_antar_jemput as $kode => $detail) : ?>
-                        <option
-                            value="<?= htmlspecialchars($kode, ENT_QUOTES, 'UTF-8'); ?>"
-                            data-biaya="<?= (int) $detail['biaya']; ?>"
-                            <?= $form_data['jenis_antar_jemput'] === $kode ? 'selected' : ''; ?>
-                        >
-                            <?= htmlspecialchars($detail['label'], ENT_QUOTES, 'UTF-8'); ?>
-                            (Rp <?= number_format((int) $detail['biaya'], 0, ',', '.'); ?>)
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="jadwal_jemput" class="form-label">Jadwal Jemput / Antar</label>
-                <input
-                    type="datetime-local"
-                    id="jadwal_jemput"
-                    name="jadwal_jemput"
-                    class="form-control"
-                    value="<?= htmlspecialchars($form_data['jadwal_jemput'], ENT_QUOTES, 'UTF-8'); ?>"
-                >
-            </div>
-        </fieldset>
-
-        <!-- Kelompok 4: Pembayaran, Diskon & Ringkasan Estimasi -->
-        <fieldset class="form-section">
-            <legend class="form-section-title">4. Pembayaran &amp; Diskon</legend>
-
-            <div class="form-group">
-                <label for="diskon" class="form-label">Diskon (Rp)</label>
-                <input
-                    type="number"
-                    id="diskon"
-                    name="diskon"
-                    class="form-control"
-                    min="0"
-                    step="500"
-                    value="<?= htmlspecialchars($form_data['diskon'], ENT_QUOTES, 'UTF-8'); ?>"
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="metode_pembayaran" class="form-label">Metode Pembayaran</label>
-                <select id="metode_pembayaran" name="metode_pembayaran" class="form-control" required>
-                    <?php foreach ($opsi_pembayaran as $kode => $label) : ?>
-                        <option value="<?= htmlspecialchars($kode, ENT_QUOTES, 'UTF-8'); ?>" <?= $form_data['metode_pembayaran'] === $kode ? 'selected' : ''; ?>>
-                            <?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-
-            <!-- Ringkasan estimasi biaya sebelum tombol simpan ditekan -->
-            <div class="price-summary" id="ringkasanHarga">
-                <p>Subtotal Layanan: <strong id="previewSubtotal">Rp 0</strong></p>
-                <p>Biaya Antar-Jemput: <strong id="previewAntarJemput">Rp 0</strong></p>
-                <p>Diskon: <strong id="previewDiskon">Rp 0</strong></p>
-                <p>Estimasi Total Harga: <strong id="previewTotal">Rp 0</strong></p>
-            </div>
-        </fieldset>
-
-        <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Simpan Pesanan</button>
+        <div class="nota-box">
+          <span class="nota-label">Biaya Antar-Jemput</span>
+          <strong class="nota-value" id="previewAntarJemput">Rp 0</strong>
         </div>
-    </form>
+        <div class="nota-box">
+          <span class="nota-label">Diskon</span>
+          <strong class="nota-value" id="previewDiskon">Rp 0</strong>
+        </div>
+        <div class="nota-box">
+          <span class="nota-label">Estimasi Total Harga</span>
+          <strong class="nota-value nota-total" id="previewTotal">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="order-card-head">
+        <h3 class="order-card-title">Panduan Kasir</h3>
+      </div>
+      <ul class="order-tips">
+        <li>Pilih layanan terlebih dahulu agar harga dasar terisi otomatis dari tabel layanan.</li>
+        <li>Harga dasar tetap dapat diubah manual bila ada penyesuaian promo atau kondisi cucian khusus.</li>
+        <li>Perhitungan akhir selalu divalidasi ulang secara aman di server PHP saat tombol <strong>Simpan Pesanan</strong> ditekan.</li>
+      </ul>
+    </aside>
+  </div>
 </section>
 
 <?php
