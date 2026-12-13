@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 13, 2026 at 10:43 AM
+-- Generation Time: Dec 13, 2026 at 11:09 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -62,9 +62,13 @@ INSERT INTO `layanan` (`id_layanan`, `nama_layanan`, `satuan`, `harga_standar`) 
 (1, 'Cuci Kering', 'Kg', 5000),
 (2, 'Cuci Setrika', 'Kg', 7000),
 (3, 'Setrika Saja', 'Kg', 4000),
-(4, 'Selimut', 'Pcs', 15000),
-(5, 'Gorden', 'Pcs', 25000),
-(7, 'Cuci Sepatu', 'Pcs', 30000);
+(4, 'Cuci Selimut', 'Pcs', 15000),
+(5, 'Cuci Gorden', 'Pcs', 25000),
+(7, 'Cuci Sepatu', 'Pcs', 30000),
+(8, 'Cuci Expres', 'Kg', 25000),
+(9, 'Cuci Jas/Kebaya', 'Pcs', 20000),
+(10, 'Cuci Boneka', 'Pcs', 15000),
+(11, 'Cuci Karpet', 'Pcs', 35000);
 
 -- --------------------------------------------------------
 
@@ -142,7 +146,7 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `layanan`
 --
 ALTER TABLE `layanan`
-  MODIFY `id_layanan` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id_layanan` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `pesanan`
