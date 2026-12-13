@@ -44,7 +44,15 @@ if ($hasil_layanan) {
 }
 
 // Daftar opsi parfum yang tersedia
-$opsi_parfum = ['Lavender', 'Ocean Fresh', 'Sakura', 'Tanpa Parfum'];
+$opsi_parfum = [
+    'Ocean Fresh',
+    'Sakura Blossom',
+    'Lavender Calm',
+    'Downy Mystique',
+    'Vanilla Sweet',
+    'Fresh Lemon',
+    'Baby Powder',
+];
 
 // Daftar opsi antar-jemput: key sesuai ENUM database, label & biaya untuk tampilan/hitungan
 $opsi_antar_jemput = [
@@ -70,7 +78,7 @@ $form_data   = [
     'id_layanan'         => '',
     'harga_dasar'        => '',
     'berat_jumlah'       => '',
-    'parfum'             => 'Lavender',
+    'parfum'             => 'Ocean Fresh',
     'jenis_antar_jemput' => 'Ambil Sendiri',
     'jadwal_jemput'      => '',
     'diskon'             => '0',
@@ -88,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $form_data['id_layanan']         = (string) ($_POST['id_layanan'] ?? '');
     $form_data['harga_dasar']        = trim($_POST['harga_dasar'] ?? '');
     $form_data['berat_jumlah']       = str_replace(',', '.', trim($_POST['berat_jumlah'] ?? ''));
-    $form_data['parfum']             = trim($_POST['parfum'] ?? 'Lavender');
+    $form_data['parfum']             = trim($_POST['parfum'] ?? 'Ocean Fresh');
     $form_data['jenis_antar_jemput'] = trim($_POST['jenis_antar_jemput'] ?? 'Ambil Sendiri');
     $form_data['jadwal_jemput']      = trim($_POST['jadwal_jemput'] ?? '');
     $form_data['diskon']             = trim($_POST['diskon'] ?? '0');

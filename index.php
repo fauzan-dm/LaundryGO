@@ -30,8 +30,16 @@ if ($hasil_layanan) {
     }
 }
 
-// Opsi standar parfum, antar-jemput, dan pembayaran (sesuai ENUM database)
-$opsi_parfum = ['Lavender', 'Ocean Fresh', 'Sakura', 'Tanpa Parfum'];
+// Opsi standar parfum, antar-jemput, dan pembayaran
+$opsi_parfum = [
+    'Ocean Fresh',
+    'Sakura Blossom',
+    'Lavender Calm',
+    'Downy Mystique',
+    'Vanilla Sweet',
+    'Fresh Lemon',
+    'Baby Powder',
+];
 
 $opsi_antar_jemput = [
     'Ambil Sendiri' => ['label' => 'Datang Sendiri', 'biaya' => 0],
@@ -57,7 +65,7 @@ $form_data = [
     'alamat'             => '',
     'id_layanan'         => '',
     'berat_jumlah'       => '',
-    'parfum'             => 'Lavender',
+    'parfum'             => 'Ocean Fresh',
     'jenis_antar_jemput' => 'Ambil Sendiri',
     'jadwal_jemput'      => '',
     'metode_pembayaran'  => 'Cash',
@@ -72,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $form_data['alamat']             = trim($_POST['alamat'] ?? '');
     $form_data['id_layanan']         = (string) ($_POST['id_layanan'] ?? '');
     $form_data['berat_jumlah']       = str_replace(',', '.', trim($_POST['berat_jumlah'] ?? ''));
-    $form_data['parfum']             = trim($_POST['parfum'] ?? 'Lavender');
+    $form_data['parfum']             = trim($_POST['parfum'] ?? 'Ocean Fresh');
     $form_data['jenis_antar_jemput'] = trim($_POST['jenis_antar_jemput'] ?? 'Ambil Sendiri');
     $form_data['jadwal_jemput']      = trim($_POST['jadwal_jemput'] ?? '');
     $form_data['metode_pembayaran']  = trim($_POST['metode_pembayaran'] ?? 'Cash');
@@ -182,7 +190,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'alamat'             => '',
                     'id_layanan'         => '',
                     'berat_jumlah'       => '',
-                    'parfum'             => 'Lavender',
+                    'parfum'             => 'Ocean Fresh',
                     'jenis_antar_jemput' => 'Ambil Sendiri',
                     'jadwal_jemput'      => '',
                     'metode_pembayaran'  => 'Cash',
